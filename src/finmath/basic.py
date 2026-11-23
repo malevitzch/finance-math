@@ -83,3 +83,13 @@ def future_value_annuity_due(payment, rate, periods):
 def wartosc_przyszla_renty_z_gory(rata, stopa, liczba_okresow):
     """Wartość przyszła równych rat płatnych na początku każdego okresu."""
     return future_value_annuity_due(rata, stopa, liczba_okresow)
+
+
+def present_value_perpetuity(payment, rate, due=False):
+    """Calculate the present value of a perpetuity paid at the end or beginning of each period"""
+    return payment / rate * (1 + rate if due else 1)
+
+
+def wartosc_obecna_renty_wieczystej(rata, stopa, z_gory=False):
+    """Oblicz wartość obecną renty wieczystej płatnej z dołu lub z góry"""
+    return present_value_perpetuity(rata, stopa, z_gory)
