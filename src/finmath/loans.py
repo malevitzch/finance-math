@@ -11,7 +11,9 @@ def decreasing_payment_schedule(principal, rate, periods):
         interest = (principal - (period - 1) * capital) * rate
         balance = principal - period * capital if period < periods else 0.0
         rows.append((period, capital + interest, interest, capital, balance))
-    return pd.DataFrame(rows, columns=["period", "payment", "interest", "principal", "balance"])
+    return pd.DataFrame(
+        rows, columns=["period", "payment", "interest", "principal", "balance"]
+    )
 
 
 def harmonogram_rat_malejacych(kapital, stopa, liczba_okresow):
@@ -25,15 +27,21 @@ def equal_payment_schedule(principal, rate, periods):
         raise ValueError("periods must be a positive integer")
     if rate <= -1:
         raise ValueError("rate must be greater than -1")
-    payment = principal / periods if rate == 0 else principal * rate / (1 - (1 + rate) ** -periods)
+    payment = (
+        principal / periods
+        if rate == 0
+        else principal * rate / (1 - (1 + rate) ** -periods)
+    )
     balance = principal
-    rows = [(0, 0, 0, 0, balance)]
+    rows = [(0.0, 0.0, 0.0, 0.0, balance)]
     for period in range(1, periods + 1):
         interest = balance * rate
         capital = payment - interest
         balance = balance - capital if period < periods else 0.0
         rows.append((period, payment, interest, capital, balance))
-    return pd.DataFrame(rows, columns=["period", "payment", "interest", "principal", "balance"])
+    return pd.DataFrame(
+        rows, columns=["period", "payment", "interest", "principal", "balance"]
+    )
 
 
 def harmonogram_rat_rownych(kapital, stopa, liczba_okresow):
